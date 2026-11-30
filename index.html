@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Story by Himin | Portrait, Couple &amp; Brand Stories, Kerala</title>
+<title>Story by Himin | Portrait, Couple &amp; Family Photography, Kerala</title>
 <meta name="description" content="Himin Mohan, freelance photographer and videographer in Palakkad. Portraits, couples and family stories across Palakkad, Malappuram and Thrissur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,7 @@ header.top nav.l{justify-content:flex-end}
 header.top nav a{font-family:var(--disp);text-decoration:none;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;position:relative;padding-bottom:3px}
 header.top nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 header.top nav a:hover::after{transform:scaleX(1)}
-.logo{text-decoration:none;text-align:center;font-:var(--disp);line-height:1}
+.logo{text-decoration:none;text-align:center;font-family:var(--disp);line-height:1}
 .logo b{display:block;font-weight:200;font-size:1.9rem;letter-spacing:.34em;padding-left:.34em}
 .logo small{display:block;font-size:.5rem;letter-spacing:.5em;margin-top:6px;padding-left:.5em}
 
@@ -57,7 +57,7 @@ header.top nav a:hover::after{transform:scaleX(1)}
 .sl{position:absolute;inset:-4%;opacity:0;transform:scale(1.12);transition:opacity 1.8s var(--ease),transform 9s linear}
 .sl.on{opacity:1;transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,10,9,.28),rgba(10,10,9,0) 40%,rgba(10,10,9,.4));z-index:1}
-.hbar{position:absolute;z-index:3;left:clamp(18px,5vw,70px);right:clamp(18px,5vw,70px);bottom:34px;display:flex;justify-content:space-between;align-items:center;font-:var(--disp);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase}
+.hbar{position:absolute;z-index:3;left:clamp(18px,5vw,70px);right:clamp(18px,5vw,70px);bottom:34px;display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase}
 .hbar .line{position:absolute;left:0;right:0;top:-18px;height:1px;background:rgba(255,255,255,.35);overflow:hidden}
 .hbar .line::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
 .hbar .line.go::after{animation:fill 6.5s linear forwards}
@@ -65,7 +65,7 @@ header.top nav a:hover::after{transform:scaleX(1)}
 .ctl{display:flex;align-items:center;gap:16px;font-style:italic;font-weight:300}
 .ctl button{background:none;border:0;color:#fff;cursor:pointer;font-size:1.3rem;line-height:1;padding:4px 8px;transition:transform .4s var(--ease)}
 .ctl button:hover{transform:scale(1.3)}
-.hero .say{position:absolute;z-index:3;left:0;right:0;bottom:21%;text-align:center;font-:var(--disp);font-weight:200;font-size:clamp(1.3rem,3.6vw,2.6rem);letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+.hero .say{position:absolute;z-index:3;left:0;right:0;bottom:21%;text-align:center;font-family:var(--disp);font-weight:200;font-size:clamp(1.3rem,3.6vw,2.6rem);letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
 .hero .say .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(14px);animation:wd 1.4s var(--ease) forwards;animation-delay:calc(1s + var(--i)*.16s);margin:0 .1em}
 @keyframes wd{to{opacity:1;filter:none;transform:none}}
 
@@ -79,89 +79,9 @@ header.top nav a:hover::after{transform:scaleX(1)}
 @keyframes rot{to{transform:rotate(360deg)}}
 
 /* Grid */
-/* Brand Stories */
-.brand-card{
-  display:block;
-  position:relative;
-  aspect-ratio:4/5;
-  overflow:hidden;
-  text-decoration:none;
-  color:#fff;
-  background:var(--ph);
-}
-.brand-card .brand-cover{
-  position:absolute;
-  inset:0;
-  background-size:cover;
-  background-position:center;
-  transition:transform 1.2s var(--ease);
-}
-.brand-card:hover .brand-cover{
-  transform:scale(1.06);
-}
-.brand-card::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(transparent 45%,rgba(0,0,0,.65));
-}
-.brand-card h3{
-  position:absolute;
-  z-index:2;
-  left:22px;
-  bottom:20px;
-  font-family:var(--disp);
-  font-size:.9rem;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-}
-.brand-card h3::after{
-  content:"";
-  display:block;
-  width:28px;
-  height:1px;
-  background:var(--gold);
-  margin-top:10px;
-}
-.brand-head{
-  text-align:center;
-  margin-bottom:38px;
-}
-.brand-head h2{
-  font-size:clamp(1.4rem,3vw,2rem);
-  margin-top:12px;
-}
-.brand-back{
-  display:inline-block;
-  margin-bottom:24px;
-  text-decoration:none;
-  font-family:var(--disp);
-  font-size:.68rem;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-}
-.brand-back:hover{
-  color:var(--gold);
-}
-body.brand-page .hero,
-body.brand-page .intro,
-body.brand-page .cats,
-body.brand-page .process,
-body.brand-page .aboutw,
-body.brand-page .ig,
-body.brand-page .contact{
-  display:none;
-}
-body.brand-page .work{
-  padding-top:130px;
-  min-height:80vh;
-}
-body.brand-page .tabs,
-body.brand-page .more{
-  display:none;
-}.work{padding:30px 0 110px}
+.work{padding:30px 0 110px}
 .tabs{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin:0 0 44px}
-.tabs button{font-:var(--disp);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);padding:4px 0;cursor:pointer;transition:all .4s}
+.tabs button{font-family:var(--disp);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);padding:4px 0;cursor:pointer;transition:all .4s}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -169,11 +89,11 @@ body.brand-page .more{
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
 .item i{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#8a847b;transition:transform 1.4s var(--ease),filter .8s}
 .item:hover i{transform:scale(1.08);filter:brightness(.7)}
-.item span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-:var(--disp);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;opacity:0;transition:opacity .6s}
+.item span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--disp);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;opacity:0;transition:opacity .6s}
 .item:hover span{opacity:1}
 .more{display:flex;justify-content:center;margin-top:46px}
 .more[hidden]{display:none}
-.btnk{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 42px;font-:var(--disp);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .4s,color .4s}
+.btnk{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 42px;font-family:var(--disp);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .4s,color .4s}
 .btnk:hover{background:#fff;color:var(--ink)}
 
 /* Categories mosaic */
@@ -196,7 +116,7 @@ body.brand-page .more{
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:60px;position:relative;text-align:left}
 .steps::before{content:"";position:absolute;top:10px;left:0;right:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 2.2s var(--ease)}
 .steps.in::before{transform:scaleX(1)}
-.steps b{position:relative;display:inline-block;background:#fff;padding-right:14px;font-:var(--disp);font-weight:200;font-size:1.3rem;letter-spacing:.2em;line-height:1}
+.steps b{position:relative;display:inline-block;background:#fff;padding-right:14px;font-family:var(--disp);font-weight:200;font-size:1.3rem;letter-spacing:.2em;line-height:1}
 .steps h3{font-size:.95rem;margin-top:22px}
 .steps p{margin-top:6px;font-size:.82rem;color:var(--mute);line-height:1.8}
 
@@ -219,10 +139,10 @@ body.brand-page .more{
 .contact h2{font-size:clamp(1.5rem,3.8vw,2.6rem);max-width:18ch;margin:10px auto 0;line-height:1.4}
 .contact p.s{margin-top:18px;opacity:.8}
 .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}
-.links a{border:1px solid #fff;padding:13px 32px;font-:var(--disp);font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;transition:background .4s,color .4s}
+.links a{border:1px solid #fff;padding:13px 32px;font-family:var(--disp);font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;transition:background .4s,color .4s}
 .links a:hover{background:#fff;color:var(--ink)}
 .contact .k{color:#aaa59a}
-footer{background:var(--ink);color:#8c8880;text-align:center;font-:var(--disp);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;padding:60px 20px 30px}
+footer{background:var(--ink);color:#8c8880;text-align:center;font-family:var(--disp);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;padding:60px 20px 30px}
 
 /* Lightbox */
 dialog{border:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%;padding:0}
@@ -245,6 +165,16 @@ dialog::backdrop{background:rgba(12,12,11,.96)}
   .about{grid-template-columns:1fr;gap:50px;padding:80px 0}
   .igr{grid-template-columns:repeat(3,1fr)}
   .hbar .loc{display:none}.hero .say{bottom:24%}
+}
+/* Phones: lighter effects so scrolling stays smooth */
+@media (max-width:860px),(hover:none){
+  .sl{inset:0;transform:none!important;transition:opacity 1.2s ease}
+  .hero .say .w{filter:none}
+  .cur{clip-path:none;opacity:0;transition:opacity 1s var(--ease)}
+  .cur.in{opacity:1}
+  header.top.solid{backdrop-filter:none;background:#fff}
+  .seal .spin{animation:none}
+  .item i,.mos .img{transition:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
@@ -273,13 +203,13 @@ dialog::backdrop{background:rgba(12,12,11,.96)}
 
 <section class="intro"><div class="wrap">
   <h2 class="sp">Capturing moments</h2>
-  <p class="b rv" style="--d:.15s">Creating timeless portraits and fashion stories through a refined visual perspective. Every frame is thoughtfully crafted to reflect beauty, character and authentic expression.</p>
+  <p class="b rv" style="--d:.15s">Hi, I'm Himin, a photographer and videographer from Palakkad. I'm passionate about documenting life with the camera. I find there is something so wonderful about capturing real, authentic photographs that hold true emotion. Whether I'm photographing a portrait, a couple or a family, I like getting in close, quiet and personal, to capture that special moment.</p>
   <p class="b rv" style="--d:.25s">Take a look around, you'll find my latest work <a href="#work">here</a>.</p>
   <svg class="seal rv" style="--d:.35s" viewBox="0 0 200 200" aria-hidden="true">
     <defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
     <g class="spin" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="96" stroke-width="1"/><circle cx="100" cy="100" r="64" stroke-width=".8"/>
       <text fill="currentColor" stroke="none" font-size="11" font-family="Josefin Sans,sans-serif"><textPath href="#cp" textLength="486" lengthAdjust="spacing">SILENCE CAPTURED IN A FRAME &#8226; STORY BY HIMIN &#8226;</textPath></text></g>
-    <text x="100" y="112" text-anchor="middle" font-size="34" font-weight="200" fill="currentColor" font-="Josefin Sans,sans-serif" letter-spacing="3">HM</text>
+    <text x="100" y="112" text-anchor="middle" font-size="34" font-weight="200" fill="currentColor" font-family="Josefin Sans,sans-serif" letter-spacing="3">HM</text>
   </svg>
 </div></section>
 
@@ -288,7 +218,7 @@ dialog::backdrop{background:rgba(12,12,11,.96)}
     <button aria-pressed="true" data-f="all">All</button>
     <button aria-pressed="false" data-f="portraits">Portraits</button>
     <button aria-pressed="false" data-f="couples">Couples</button>
-    <button aria-pressed="false" data-f="family">Brand Stories</button>
+    <button aria-pressed="false" data-f="family">Family</button>
     <button aria-pressed="false" data-f="little">Little ones</button>
     <button aria-pressed="false" data-f="stories">Stories</button>
   </div>
@@ -301,7 +231,7 @@ dialog::backdrop{background:rgba(12,12,11,.96)}
   <div class="mos">
     <a href="#work" data-go="portraits"><div class="img cur" data-speed=".03" style="background-image:url(images/cat-portraits.jpg),var(--ph)"></div><h3>Portraits</h3></a>
     <a href="#work" data-go="couples"><div class="img cur" data-speed="-.03" style="--d:.12s;background-image:url(images/cat-couples.jpg),var(--ph)"></div><h3>Couples</h3></a>
-    <a href="#work" data-go="family"><div class="img cur" style="--d:.24s;background-image:url(images/cat-family.jpg),var(--ph)"></div><h3>Brand Stories</h3></a>
+    <a href="#work" data-go="family"><div class="img cur" style="--d:.24s;background-image:url(images/cat-family.jpg),var(--ph)"></div><h3>Family</h3></a>
     <a href="#work" data-go="little"><div class="img cur" style="--d:.36s;background-image:url(images/cat-little-ones.jpg),var(--ph)"></div><h3>Little ones</h3></a>
     <a href="#work" data-go="stories"><div class="img cur" style="--d:.48s;background-image:url(images/cat-stories.jpg),var(--ph)"></div><h3>Stories</h3></a>
   </div>
@@ -363,10 +293,15 @@ dialog::backdrop{background:rgba(12,12,11,.96)}
 
 <script>
 // ===== EDIT HERE =====================================================
-// n = how many photos you uploaded in each category.
-// File names: images/portrait-01.jpg, portrait-02.jpg ... (couple-, family-, little-, story-)
-const CFG={portraits:{n:9,f:'portrait'},couples:{n:9,f:'couple'},family:{n:9,f:'family'},little:{n:6,f:'little'},stories:{n:9,f:'story'}};
+// Just upload photos with these names into the images folder. No code change needed:
+//   Portfolio grid: portrait-01.jpg, portrait-02.jpg ... (also couple-, family-, little-, story-)
+//   Categories: cat-portraits.jpg, cat-couples.jpg, cat-family.jpg, cat-little-ones.jpg, cat-stories.jpg
+//   About: himin.jpg    Instagram strip: ig-1.jpg ... ig-6.jpg
+// The site finds the numbered photos by itself. Until a photo exists, one of your hero photos is shown instead.
+const H=['images/hero-1.jpg','images/hero-2.jpg','images/hero-3.jpg','images/hero-4.jpg'];
+const CFG={portraits:{f:'portrait'},couples:{f:'couple'},family:{f:'family'},little:{f:'little'},stories:{f:'story'}};
 const BATCH=12; // photos shown per "Load more"
+const MAXN=80;  // the most photos it will look for in one category
 // Big slideshow at the top. Copy a line to add a slide.
 const slides=[
  {img:'images/hero-1.jpg',loc:'Palakkad | Kerala'},
@@ -379,8 +314,21 @@ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const labels={portraits:'Portraits',couples:'Couples',family:'Family',little:'Little ones',stories:'Stories'};
 
-const photos=[],mx=Math.max(...Object.values(CFG).map(c=>c.n));
-for(let i=1;i<=mx;i++)for(const k in CFG){const c=CFG[k];if(i<=c.n)photos.push({src:'images/'+c.f+'-'+String(i).padStart(2,'0')+'.jpg',cat:k,alt:labels[k]+' '+i})}
+const photos=[];
+const exists=src=>fetch(src,{method:'HEAD'}).then(r=>r.ok).catch(()=>false);
+async function discover(){
+  await Promise.all(Object.keys(CFG).map(async k=>{const c=CFG[k];c.list=[];
+    for(let i=1;i<=MAXN;i++){const src='images/'+c.f+'-'+String(i).padStart(2,'0')+'.jpg';if(!(await exists(src)))break;c.list.push(src)}}));
+  const mx=Math.max(...Object.values(CFG).map(c=>c.list.length));
+  for(let i=0;i<mx;i++)for(const k in CFG){const c=CFG[k];if(i<c.list.length)photos.push({src:c.list[i],cat:k,alt:labels[k]+' '+(i+1)})}
+  if(!photos.length){const ks=Object.keys(CFG);H.forEach((src,i)=>photos.push({src,cat:ks[i%ks.length],alt:'Photo '+(i+1)}))}
+  render(0);
+}
+// Slots (categories, About, Instagram): real photo first, a hero photo behind it until the real one exists
+function fillSlots(){let n=0;
+  $$('[style*="images/"]').filter(e=>!e.closest('.item,.sl')).forEach(e=>{
+    const m=e.style.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);if(!m)return;
+    e.dataset.bg='url('+m[1]+'),url('+H[n++%H.length]+'),var(--ph)';e.style.backgroundImage='var(--ph)';lio.observe(e)})}
 
 // Hero tagline words
 const sy=$('#say'),sw=sy.textContent.split(' ');sy.textContent='';
@@ -388,9 +336,10 @@ sw.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.styl
 
 // Hero slideshow
 const sb=$('#slides'),hc=$('#hc'),hl=$('#hl'),hline=$('#hline');let si=0,st;
-slides.forEach((s,i)=>{const d=document.createElement('div');d.className='sl img';d.style.backgroundImage='url('+s.img+'),var(--ph)';sb.appendChild(d)});
+slides.forEach((s,i)=>{const d=document.createElement('div');d.className='sl img';d.dataset.bg='url('+s.img+'),var(--ph)';sb.appendChild(d)});
 const pad=n=>String(n).padStart(2,'0');
 function sgo(n){si=(n+slides.length)%slides.length;
+  const els=$$('.sl');[si,(si+1)%slides.length].forEach(k=>{const d=els[k];if(d&&d.dataset.bg){d.style.backgroundImage=d.dataset.bg;d.dataset.bg=''}});
   $$('.sl').forEach((e,k)=>e.classList.toggle('on',k===si));
   hc.textContent=pad(si+1)+' of '+pad(slides.length);hl.textContent=slides[si].loc;
   hline.classList.remove('go');void hline.offsetWidth;if(!calm)hline.classList.add('go')}
@@ -399,186 +348,33 @@ $('#hp').onclick=()=>{sgo(si-1);sauto()};$('#hn').onclick=()=>{sgo(si+1);sauto()
 sgo(0);sauto();
 
 // Lightbox
-// Brand data: പുതിയ clothing brand-ുകൾ ഇവിടെ ചേർക്കാം
-const brands = [
-  {
-    id: 'madurai-rani-sarees',
-    name: 'Madurai Rani Sarees',
-    cover: 'images/madurai-rani-cover.jpg',
-    photos: Array.from({length:9},(_,i)=>
-      'images/madurai-rani-'+String(i+1).padStart(2,'0')+'.jpg'
-    )
-  }
-];
-
-const dlg=$('#lb'),lbimg=$('#lbimg');
-let list=[],pos=0;
-
-function openLB(items,p){
-  list=items;
-  pos=p;
-  lbimg.src=list[pos].src;
-  lbimg.alt=list[pos].alt||'Photography';
-  if(!dlg.open)dlg.showModal();
-}
-
-function stepLB(d){
-  openLB(list,(pos+d+list.length)%list.length);
-}
-
+const dlg=$('#lb'),lbimg=$('#lbimg');let list=[],pos=0;
+function openLB(l,p){list=l;pos=p;const ph=photos[list[pos]];lbimg.src=ph.src;lbimg.alt=ph.alt;if(!dlg.open)dlg.showModal()}
+const stepLB=d=>openLB(list,(pos+d+list.length)%list.length);
 dlg.querySelector('.x').onclick=()=>dlg.close();
 dlg.querySelector('.p').onclick=()=>stepLB(-1);
 dlg.querySelector('.n').onclick=()=>stepLB(1);
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.classList.contains('lb'))dlg.close()});
+document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowLeft')stepLB(-1);if(e.key==='ArrowRight')stepLB(1)});
 
-dlg.addEventListener('click',e=>{
-  if(e.target===dlg||e.target.classList.contains('lb'))dlg.close();
-});
-
-document.addEventListener('keydown',e=>{
-  if(!dlg.open)return;
-  if(e.key==='ArrowLeft')stepLB(-1);
-  if(e.key==='ArrowRight')stepLB(1);
-});
-
-// Gallery
-const grid=$('#grid'),more=$('#more');
-let f='all',shownN=BATCH;
-
-const pool=()=>photos.map((p,i)=>i)
-  .filter(i=>f==='all'||photos[i].cat===f);
-
-function renderBrandCards(){
-  grid.innerHTML='';
-
-  brands.forEach(brand=>{
-    const a=document.createElement('a');
-    a.className='brand-card';
-    a.href='?brand='+brand.id+'#work';
-
-    a.innerHTML=
-      '<div class="brand-cover"></div>'+
-      '<h3>'+brand.name+'</h3>';
-
-    a.querySelector('.brand-cover').style.backgroundImage=
-      'url('+brand.cover+'),var(--ph)';
-
-    grid.appendChild(a);
-  });
-
-  more.parentElement.hidden=true;
-}
-
-function renderBrandGallery(brand){
-  document.body.classList.add('brand-page');
-
-  const work=$('#work');
-  const wrap=work.querySelector('.wrap');
-
-  const head=document.createElement('div');
-  head.className='brand-head';
-  head.innerHTML=
-    '<a class="brand-back" href="index.html#work">← Brand Stories</a>'+
-    '<p class="k">Brand Story</p>'+
-    '<h2>'+brand.name+'</h2>';
-
-  wrap.insertBefore(head,grid);
-
-  grid.innerHTML='';
-  more.parentElement.hidden=true;
-
-  const galleryItems=brand.photos.map((src,i)=>({
-    src:src,
-    alt:brand.name+' '+(i+1)
-  }));
-
-  galleryItems.forEach((photo,i)=>{
-    const b=document.createElement('button');
-    b.className='item';
-    b.setAttribute('aria-label','Open photo '+(i+1));
-
-    b.innerHTML='<i></i><span>View</span>';
-    b.querySelector('i').style.backgroundImage=
-      'url('+photo.src+'),var(--ph)';
-
-    b.onclick=()=>openLB(galleryItems,i);
-    grid.appendChild(b);
-  });
-}
-
+// Gallery with Load more
+const grid=$('#grid'),more=$('#more');let f='all',shownN=BATCH;
+const pool=()=>photos.map((p,i)=>i).filter(i=>f==='all'||photos[i].cat===f);
+const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.backgroundImage=e.target.dataset.bg;lio.unobserve(e.target)}}),{rootMargin:'500px'});
 function render(from){
-  if(f==='family'){
-    renderBrandCards();
-    return;
-  }
-
-  const ids=pool();
-  if(from===0)grid.innerHTML='';
-
-  ids.slice(from,shownN).forEach((id,k)=>{
-    const p=photos[id],b=document.createElement('button');
-    b.className='item';
-    b.dataset.id=id;
-    b.style.animationDelay=
-      ((k%3).12+Math.floor(k/3).08)+'s';
-
-    b.setAttribute('aria-label','Open '+p.alt);
-    b.innerHTML=
-      '<i style="background-image:url('+p.src+'),var(--ph)"></i>'+
-      '<span>'+labels[p.cat]+'</span>';
-
-    grid.appendChild(b);
-  });
-
+  const ids=pool();if(from===0)grid.innerHTML='';
+  ids.slice(from,shownN).forEach((id,k)=>{const p=photos[id],b=document.createElement('button');
+    b.className='item';b.dataset.id=id;b.style.animationDelay=((k%3)*.12+Math.floor(k/3)*.08)+'s';
+    b.setAttribute('aria-label','Open '+p.alt);b.innerHTML='<i data-bg="url('+p.src+'),var(--ph)"></i><span>'+labels[p.cat]+'</span>';grid.appendChild(b)});
+  grid.querySelectorAll('i[data-bg]').forEach(i=>lio.observe(i));
   more.parentElement.hidden=shownN>=ids.length;
 }
-
-function filter(x){
-  f=x;
-  shownN=BATCH;
-
-  $$('.tabs button').forEach(b=>
-    b.setAttribute('aria-pressed',b.dataset.f===x)
-  );
-
-  render(0);
-}
-
-more.onclick=()=>{
-  const from=shownN;
-  shownN+=BATCH;
-  render(from);
-};
-
-grid.addEventListener('click',e=>{
-  const b=e.target.closest('.item');
-  if(!b)return;
-
-  const ids=pool();
-  const items=ids.map(id=>({
-    src:photos[id].src,
-    alt:photos[id].alt
-  }));
-
-  openLB(items,ids.indexOf(+b.dataset.id));
-});
-
-$$('.tabs button').forEach(b=>
-  b.onclick=()=>filter(b.dataset.f)
-);
-
-$$('[data-go]').forEach(c=>
-  c.addEventListener('click',()=>filter(c.dataset.go))
-);
-
-// Brand gallery URL check
-const brandId=new URLSearchParams(location.search).get('brand');
-const selectedBrand=brands.find(b=>b.id===brandId);
-
-if(selectedBrand){
-  renderBrandGallery(selectedBrand);
-}else{
-  render(0);
-}
+function filter(x){f=x;shownN=BATCH;$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===x));render(0)}
+more.onclick=()=>{const from=shownN;shownN+=BATCH;render(from)};
+grid.addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const ids=pool();openLB(ids,ids.indexOf(+b.dataset.id))});
+$$('.tabs button').forEach(b=>b.onclick=()=>filter(b.dataset.f));
+$$('[data-go]').forEach(c=>c.addEventListener('click',()=>filter(c.dataset.go)));
+discover();
 
 // Split-word headings
 $$('.sp').forEach(h=>{const x=h.textContent.trim();h.setAttribute('aria-label',x);
@@ -607,6 +403,7 @@ function frame(){
 }
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',frame);frame();
+fillSlots();
 $('#yr').textContent=new Date().getFullYear();
 </script>
 </body>
