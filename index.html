@@ -79,7 +79,87 @@ header.top nav a:hover::after{transform:scaleX(1)}
 @keyframes rot{to{transform:rotate(360deg)}}
 
 /* Grid */
-.work{padding:30px 0 110px}
+/* Brand Stories */
+.brand-card{
+  display:block;
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  text-decoration:none;
+  color:#fff;
+  background:var(--ph);
+}
+.brand-card .brand-cover{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  transition:transform 1.2s var(--ease);
+}
+.brand-card:hover .brand-cover{
+  transform:scale(1.06);
+}
+.brand-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 45%,rgba(0,0,0,.65));
+}
+.brand-card h3{
+  position:absolute;
+  z-index:2;
+  left:22px;
+  bottom:20px;
+  font-family:var(--disp);
+  font-size:.9rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.brand-card h3::after{
+  content:"";
+  display:block;
+  width:28px;
+  height:1px;
+  background:var(--gold);
+  margin-top:10px;
+}
+.brand-head{
+  text-align:center;
+  margin-bottom:38px;
+}
+.brand-head h2{
+  font-size:clamp(1.4rem,3vw,2rem);
+  margin-top:12px;
+}
+.brand-back{
+  display:inline-block;
+  margin-bottom:24px;
+  text-decoration:none;
+  font-family:var(--disp);
+  font-size:.68rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.brand-back:hover{
+  color:var(--gold);
+}
+body.brand-page .hero,
+body.brand-page .intro,
+body.brand-page .cats,
+body.brand-page .process,
+body.brand-page .aboutw,
+body.brand-page .ig,
+body.brand-page .contact{
+  display:none;
+}
+body.brand-page .work{
+  padding-top:130px;
+  min-height:80vh;
+}
+body.brand-page .tabs,
+body.brand-page .more{
+  display:none;
+}.work{padding:30px 0 110px}
 .tabs{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin:0 0 44px}
 .tabs button{font-:var(--disp);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);padding:4px 0;cursor:pointer;transition:all .4s}
 .tabs button:hover{color:var(--ink)}
@@ -221,7 +301,7 @@ dialog::backdrop{background:rgba(12,12,11,.96)}
   <div class="mos">
     <a href="#work" data-go="portraits"><div class="img cur" data-speed=".03" style="background-image:url(images/cat-portraits.jpg),var(--ph)"></div><h3>Portraits</h3></a>
     <a href="#work" data-go="couples"><div class="img cur" data-speed="-.03" style="--d:.12s;background-image:url(images/cat-couples.jpg),var(--ph)"></div><h3>Couples</h3></a>
-    <a href="#work" data-go="family"><div class="img cur" style="--d:.24s;background-image:url(images/cat-family.jpg),var(--ph)"></div><h3>Family</h3></a>
+    <a href="#work" data-go="family"><div class="img cur" style="--d:.24s;background-image:url(images/cat-family.jpg),var(--ph)"></div><h3>Brand Stories</h3></a>
     <a href="#work" data-go="little"><div class="img cur" style="--d:.36s;background-image:url(images/cat-little-ones.jpg),var(--ph)"></div><h3>Little ones</h3></a>
     <a href="#work" data-go="stories"><div class="img cur" style="--d:.48s;background-image:url(images/cat-stories.jpg),var(--ph)"></div><h3>Stories</h3></a>
   </div>
@@ -319,31 +399,186 @@ $('#hp').onclick=()=>{sgo(si-1);sauto()};$('#hn').onclick=()=>{sgo(si+1);sauto()
 sgo(0);sauto();
 
 // Lightbox
-const dlg=$('#lb'),lbimg=$('#lbimg');let list=[],pos=0;
-function openLB(l,p){list=l;pos=p;const ph=photos[list[pos]];lbimg.src=ph.src;lbimg.alt=ph.alt;if(!dlg.open)dlg.showModal()}
-const stepLB=d=>openLB(list,(pos+d+list.length)%list.length);
+// Brand data: പുതിയ clothing brand-ുകൾ ഇവിടെ ചേർക്കാം
+const brands = [
+  {
+    id: 'madurai-rani-sarees',
+    name: 'Madurai Rani Sarees',
+    cover: 'images/madurai-rani-cover.jpg',
+    photos: Array.from({length:9},(_,i)=>
+      'images/madurai-rani-'+String(i+1).padStart(2,'0')+'.jpg'
+    )
+  }
+];
+
+const dlg=$('#lb'),lbimg=$('#lbimg');
+let list=[],pos=0;
+
+function openLB(items,p){
+  list=items;
+  pos=p;
+  lbimg.src=list[pos].src;
+  lbimg.alt=list[pos].alt||'Photography';
+  if(!dlg.open)dlg.showModal();
+}
+
+function stepLB(d){
+  openLB(list,(pos+d+list.length)%list.length);
+}
+
 dlg.querySelector('.x').onclick=()=>dlg.close();
 dlg.querySelector('.p').onclick=()=>stepLB(-1);
 dlg.querySelector('.n').onclick=()=>stepLB(1);
-dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.classList.contains('lb'))dlg.close()});
-document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowLeft')stepLB(-1);if(e.key==='ArrowRight')stepLB(1)});
 
-// Gallery with Load more
-const grid=$('#grid'),more=$('#more');let f='all',shownN=BATCH;
-const pool=()=>photos.map((p,i)=>i).filter(i=>f==='all'||photos[i].cat===f);
+dlg.addEventListener('click',e=>{
+  if(e.target===dlg||e.target.classList.contains('lb'))dlg.close();
+});
+
+document.addEventListener('keydown',e=>{
+  if(!dlg.open)return;
+  if(e.key==='ArrowLeft')stepLB(-1);
+  if(e.key==='ArrowRight')stepLB(1);
+});
+
+// Gallery
+const grid=$('#grid'),more=$('#more');
+let f='all',shownN=BATCH;
+
+const pool=()=>photos.map((p,i)=>i)
+  .filter(i=>f==='all'||photos[i].cat===f);
+
+function renderBrandCards(){
+  grid.innerHTML='';
+
+  brands.forEach(brand=>{
+    const a=document.createElement('a');
+    a.className='brand-card';
+    a.href='?brand='+brand.id+'#work';
+
+    a.innerHTML=
+      '<div class="brand-cover"></div>'+
+      '<h3>'+brand.name+'</h3>';
+
+    a.querySelector('.brand-cover').style.backgroundImage=
+      'url('+brand.cover+'),var(--ph)';
+
+    grid.appendChild(a);
+  });
+
+  more.parentElement.hidden=true;
+}
+
+function renderBrandGallery(brand){
+  document.body.classList.add('brand-page');
+
+  const work=$('#work');
+  const wrap=work.querySelector('.wrap');
+
+  const head=document.createElement('div');
+  head.className='brand-head';
+  head.innerHTML=
+    '<a class="brand-back" href="index.html#work">← Brand Stories</a>'+
+    '<p class="k">Brand Story</p>'+
+    '<h2>'+brand.name+'</h2>';
+
+  wrap.insertBefore(head,grid);
+
+  grid.innerHTML='';
+  more.parentElement.hidden=true;
+
+  const galleryItems=brand.photos.map((src,i)=>({
+    src:src,
+    alt:brand.name+' '+(i+1)
+  }));
+
+  galleryItems.forEach((photo,i)=>{
+    const b=document.createElement('button');
+    b.className='item';
+    b.setAttribute('aria-label','Open photo '+(i+1));
+
+    b.innerHTML='<i></i><span>View</span>';
+    b.querySelector('i').style.backgroundImage=
+      'url('+photo.src+'),var(--ph)';
+
+    b.onclick=()=>openLB(galleryItems,i);
+    grid.appendChild(b);
+  });
+}
+
 function render(from){
-  const ids=pool();if(from===0)grid.innerHTML='';
-  ids.slice(from,shownN).forEach((id,k)=>{const p=photos[id],b=document.createElement('button');
-    b.className='item';b.dataset.id=id;b.style.animationDelay=((k%3)*.12+Math.floor(k/3)*.08)+'s';
-    b.setAttribute('aria-label','Open '+p.alt);b.innerHTML='<i style="background-image:url('+p.src+'),var(--ph)"></i><span>'+labels[p.cat]+'</span>';grid.appendChild(b)});
+  if(f==='family'){
+    renderBrandCards();
+    return;
+  }
+
+  const ids=pool();
+  if(from===0)grid.innerHTML='';
+
+  ids.slice(from,shownN).forEach((id,k)=>{
+    const p=photos[id],b=document.createElement('button');
+    b.className='item';
+    b.dataset.id=id;
+    b.style.animationDelay=
+      ((k%3).12+Math.floor(k/3).08)+'s';
+
+    b.setAttribute('aria-label','Open '+p.alt);
+    b.innerHTML=
+      '<i style="background-image:url('+p.src+'),var(--ph)"></i>'+
+      '<span>'+labels[p.cat]+'</span>';
+
+    grid.appendChild(b);
+  });
+
   more.parentElement.hidden=shownN>=ids.length;
 }
-function filter(x){f=x;shownN=BATCH;$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===x));render(0)}
-more.onclick=()=>{const from=shownN;shownN+=BATCH;render(from)};
-grid.addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const ids=pool();openLB(ids,ids.indexOf(+b.dataset.id))});
-$$('.tabs button').forEach(b=>b.onclick=()=>filter(b.dataset.f));
-$$('[data-go]').forEach(c=>c.addEventListener('click',()=>filter(c.dataset.go)));
-render(0);
+
+function filter(x){
+  f=x;
+  shownN=BATCH;
+
+  $$('.tabs button').forEach(b=>
+    b.setAttribute('aria-pressed',b.dataset.f===x)
+  );
+
+  render(0);
+}
+
+more.onclick=()=>{
+  const from=shownN;
+  shownN+=BATCH;
+  render(from);
+};
+
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.item');
+  if(!b)return;
+
+  const ids=pool();
+  const items=ids.map(id=>({
+    src:photos[id].src,
+    alt:photos[id].alt
+  }));
+
+  openLB(items,ids.indexOf(+b.dataset.id));
+});
+
+$$('.tabs button').forEach(b=>
+  b.onclick=()=>filter(b.dataset.f)
+);
+
+$$('[data-go]').forEach(c=>
+  c.addEventListener('click',()=>filter(c.dataset.go))
+);
+
+// Brand gallery URL check
+const brandId=new URLSearchParams(location.search).get('brand');
+const selectedBrand=brands.find(b=>b.id===brandId);
+
+if(selectedBrand){
+  renderBrandGallery(selectedBrand);
+}else{
+  render(0);
+}
 
 // Split-word headings
 $$('.sp').forEach(h=>{const x=h.textContent.trim();h.setAttribute('aria-label',x);
