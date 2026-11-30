@@ -134,13 +134,14 @@ details p{margin:0 0 18px;animation:fi .8s forwards;opacity:0}
 .brands .hd{text-align:center;margin-bottom:56px}
 .brands h2{font-size:clamp(2.2rem,5.4vw,4rem);letter-spacing:.04em;margin-top:8px}
 .brands .hd p.d{max-width:52ch;margin:16px auto 0;color:var(--mute)}
-.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;max-width:1000px;margin:0 auto}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));justify-content:center;gap:34px;max-width:1100px;margin:0 auto}
 .bcard{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer}
 .bcard .pic{aspect-ratio:4/5;overflow:hidden}
 .bcard .pic .img{width:100%;height:100%;transition:transform 1.4s var(--ease)}
 .bcard:hover .pic .img{transform:scale(1.07)}
 .bcard h3{font-size:1.6rem;letter-spacing:.08em;margin-top:16px}
 .bcard p{font-size:.8rem;color:var(--mute);margin-top:2px}
+.bcard p:empty{display:none}
 .bcard:hover .lm{background:var(--tan-l);color:var(--ink)}
 html.lock{overflow:hidden}
 dialog.bview{background:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -153,7 +154,14 @@ dialog.bview::backdrop{background:var(--ink)}
 .bv-cover .in{position:relative;padding:60px 24px;max-width:640px}
 .bv-cover h2{font-size:clamp(2.4rem,7vw,5rem);line-height:1.05;margin-top:8px}
 .bv-cover p.t{margin-top:18px}
-.bv-grid{columns:3 260px;column-gap:18px;padding:60px 0 100px}
+.bv-cover{min-height:70vh}
+.bv-det{display:flex;flex-wrap:wrap;gap:14px 46px;justify-content:center;padding:34px 24px;border-bottom:1px solid var(--line)}
+.bv-det div{font-size:.82rem;text-align:center}
+.bv-det span{display:block;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--tan-l)}
+.bv-end{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 24px 110px}
+.bv-next{background:none;border:1px solid var(--tan-l);color:var(--cream);font:inherit;font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;padding:13px 34px;cursor:pointer;transition:all .4s}
+.bv-next:hover{background:var(--cream);color:var(--ink)}
+.bv-grid{columns:3 260px;column-gap:18px;padding:60px 0 70px}
 .bv-grid figure{margin:0 0 26px;break-inside:avoid}
 .bv-empty{text-align:center;padding:80px 0 120px;color:var(--mute)}
 
@@ -338,18 +346,19 @@ dialog::backdrop{background:rgba(8,8,6,.96)}
 // Just upload photos with these names into the images folder. No code change needed:
 //   Hero (top slideshow): hero-1.jpg ... hero-4.jpg
 //   Portfolio grid: portrait-01.jpg, portrait-02.jpg ... | little-01.jpg ... | story-01.jpg ...
-//   Brand stories: images/brands/<brand-name>/cover.jpg, 01.jpg, 02.jpg ... (found automatically, see below)
+//   Brand stories: <brand-name>-cover.jpg and <brand-name>-01.jpg, <brand-name>-02.jpg ... (found automatically, see below)
 //   Category tiles: cat-portraits.jpg, cat-all.jpg, cat-brand.jpg, cat-little-ones.jpg, cat-stories.jpg
 //   Quote background: quote.jpg   About: himin.jpg   Instagram strip: ig-1.jpg ... ig-6.jpg
 // The site finds the numbered photos by itself. Until a photo exists, one of your hero photos is shown instead.
 const H=['images/hero-1.jpg','images/hero-2.jpg','images/hero-3.jpg','images/hero-4.jpg'];
 const CFG={portraits:{f:'portrait'},little:{f:'little'},stories:{f:'story'}};
 const labels={portraits:'Portraits',little:'Little ones',stories:'Stories'};
-// Brand stories are found automatically. For each clothing brand make a folder: images/brands/<brand-name>/
-//   containing cover.jpg and the brand's photos (01.jpg, 02.jpg ... any order of upload).
-// Optional file in that folder, info.json:  {"name":"Brand Name","text":"A few words","captions":{"01":"Text under photo 01"}}
+// Brand stories are found automatically from the images folder. For each clothing brand upload:
+//   madurai-rani-cover.jpg   (the cover shown in Brand stories)
+//   madurai-rani-01.jpg, madurai-rani-02.jpg ...   (the brand's own gallery)
+// Optional madurai-rani-info.json:  {"name":"Madurai Rani","text":"A few words","details":{"Category":"Clothing","Year":"2026"},"captions":{"01":"Text under photo 01"}}
 const REPO={owner:'himin123-ka',name:'HIMIN-MOHAN-'};
-const BRAND_SLUGS=[]; // only needed if automatic detection ever fails: list the folder names here
+const BRAND_SLUGS=[]; // only needed if automatic detection ever fails: list the brand names here, e.g. ['madurai-rani']
 // Text under gallery photos: 'file name without .jpg':'your text'. (Brand photo text goes in each brand's info.json.)
 const CAPS={
  // 'portrait-01':'Sunrise at Guruvayur',
@@ -425,40 +434,50 @@ $$('.tabs button').forEach(b=>b.onclick=()=>filter(b.dataset.f));
 $$('[data-go]').forEach(c=>c.addEventListener('click',()=>filter(c.dataset.go)));
 discover();
 
-// Brand stories: found automatically from images/brands/<folder>/
+// Brand stories: found automatically from the images folder (<name>-cover.jpg + <name>-01.jpg ...)
 const bgrid=$('#bgrid'),bv=$('#bview');
 const ghApi=p=>fetch('https://api.github.com/repos/'+REPO.owner+'/'+REPO.name+'/contents/'+p).then(r=>{if(!r.ok)throw 0;return r.json()});
 const nice=x=>x.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const jget=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-const bpath=sl=>'images/brands/'+encodeURIComponent(sl)+'/';
+const rx=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const imgU=f=>'images/'+encodeURIComponent(f);
+const numOf=(f,slug)=>parseInt(f.slice(slug.length+1));
+let BR=[];
 async function loadBrands(){
-  let slugs=[];
-  try{slugs=(await ghApi('images/brands')).filter(x=>x.type==='dir').map(x=>x.name)}catch(e){slugs=BRAND_SLUGS}
-  const infos=await Promise.all(slugs.map(sl=>jget(bpath(sl)+'info.json')));
-  const brands=slugs.map((sl,i)=>{const n=infos[i]||{};return{slug:sl,name:n.name||nice(sl),text:n.text||'',caps:n.captions||{}}});
-  bgrid.innerHTML='';
-  if(!brands.length){bgrid.innerHTML='<p class="bv-empty" style="grid-column:1/-1">Brand stories are coming soon.</p>';return}
-  brands.forEach((b,i)=>{const c=document.createElement('button');c.className='bcard';c.setAttribute('aria-label','Open '+b.name);
-    c.innerHTML='<div class="pic cur" style="--d:'+(i*.12)+'s"><div class="img" style="background-image:url('+bpath(b.slug)+'cover.jpg),var(--ph)"></div></div><h3>'+esc(b.name)+'</h3><p>'+esc(b.text)+'</p><span class="lm">View story</span>';
-    c.onclick=()=>openBrand(b);bgrid.appendChild(c)});
+  let names=null,list=[];
+  try{names=(await ghApi('images')).filter(x=>x.type==='file').map(x=>x.name)}catch(e){}
+  if(names){names.forEach(n=>{const m=n.match(/^(.+)-cover\.(jpe?g|png|webp)$/i);if(!m)return;
+      const slug=m[1],re=new RegExp('^'+rx(slug)+'-(\\d+)\\.(jpe?g|png|webp)$','i');
+      list.push({slug,cover:n,files:names.filter(f=>re.test(f)).sort((a,b)=>numOf(a,slug)-numOf(b,slug))})})}
+  else list=BRAND_SLUGS.map(slug=>({slug,cover:slug+'-cover.jpg',files:null}));
+  await Promise.all(list.map(async b=>{const n=await jget(imgU(b.slug+'-info.json'))||{};
+    b.name=n.name||nice(b.slug);b.text=n.text||'';b.caps=n.captions||{};b.details=n.details||{}}));
+  BR=list;bgrid.innerHTML='';
+  if(!BR.length){bgrid.innerHTML='<p class="bv-empty" style="grid-column:1/-1">Our first brand stories are being added. Check back soon.</p>';return}
+  BR.forEach((b,i)=>{const c=document.createElement('button');c.className='bcard';c.setAttribute('aria-label','Open '+b.name);
+    c.innerHTML='<div class="pic cur" style="--d:'+(i*.12)+'s"><div class="img" style="background-image:url('+imgU(b.cover)+'),var(--ph)"></div></div><h3>'+esc(b.name)+'</h3><p>'+esc(b.text)+'</p><span class="lm">View story</span>';
+    c.onclick=()=>openBrand(i);bgrid.appendChild(c)});
   fillSlots($$('#bgrid [style*="images/"]'));
   $$('#bgrid .cur').forEach(e=>io.observe(e));
 }
 bv.addEventListener('close',()=>document.documentElement.classList.remove('lock'));
-async function openBrand(b){
-  const base=bpath(b.slug),pad=n=>String(n).padStart(2,'0');
+async function openBrand(i){
+  const b=BR[i],pad=n=>String(n).padStart(2,'0');
+  if(!b.files){b.files=[];for(let k=1;k<=MAXN;k++){const f=b.slug+'-'+pad(k)+'.jpg';if(!(await exists(imgU(f))))break;b.files.push(f)}}
+  const items=b.files.map(f=>{const key=f.slice(b.slug.length+1).replace(/\.\w+$/,'');return{src:imgU(f),alt:b.name+' '+key,cap:b.caps[key]||''}});
+  const det=Object.entries(b.details).map(([k,v])=>'<div><span>'+esc(k)+'</span>'+esc(v)+'</div>').join('');
+  const nx=BR[(i+1)%BR.length];
   bv.innerHTML='<div class="bv-top"><button class="bv-back">&larr; All brand stories</button><span class="k">'+esc(b.name)+'</span></div>'+
-    '<div class="bv-cover img" id="bvc" style="background-image:url('+base+'cover.jpg),url('+H[0]+'),var(--ph)"><div class="in"><p class="k">Brand story</p><h2>'+esc(b.name)+'</h2><p class="t">'+esc(b.text)+'</p></div></div>'+
-    '<div class="wrap"><div class="bv-grid" id="bvg"></div></div>';
+    '<div class="bv-cover img" style="background-image:url('+imgU(b.cover)+'),url('+(items[0]?items[0].src:H[0])+'),var(--ph)"><div class="in"><p class="k">Brand story</p><h2>'+esc(b.name)+'</h2><p class="t">'+esc(b.text)+'</p></div></div>'+
+    (det?'<div class="bv-det">'+det+'</div>':'')+
+    '<div class="wrap"><div class="bv-grid" id="bvg"></div></div>'+
+    '<div class="bv-end">'+(BR.length>1?'<button class="bv-next">Next story: '+esc(nx.name)+' &rarr;</button>':'')+'<button class="btnk bv-cta">Work with me</button></div>';
   bv.querySelector('.bv-back').onclick=()=>bv.close();
-  document.documentElement.classList.add('lock');bv.showModal();bv.scrollTop=0;
-  let files=[];
-  try{files=(await ghApi(base.replace(/\/$/,''))).filter(x=>x.type==='file'&&/^\d+\.(jpe?g|png|webp)$/i.test(x.name)).map(x=>x.name).sort((x,y)=>parseInt(x)-parseInt(y))}
-  catch(e){for(let i=1;i<=MAXN;i++){const n=pad(i)+'.jpg';if(!(await exists(base+n)))break;files.push(n)}}
-  const items=files.map(n=>{const key=n.replace(/\.\w+$/,'');return{src:base+n,alt:b.name+' '+key,cap:b.caps[key]||''}});
+  const nb=bv.querySelector('.bv-next');if(nb)nb.onclick=()=>openBrand((i+1)%BR.length);
+  bv.querySelector('.bv-cta').onclick=()=>{bv.close();$('#contact').scrollIntoView()};
+  document.documentElement.classList.add('lock');if(!bv.open)bv.showModal();bv.scrollTop=0;
   const g=bv.querySelector('#bvg');
   if(!items.length){g.outerHTML='<p class="bv-empty">Photos coming soon.</p>';return}
-  bv.querySelector('#bvc').style.backgroundImage='url('+base+'cover.jpg),url('+items[0].src+'),var(--ph)';
   items.forEach((p,k)=>{const f=document.createElement('figure');
     f.innerHTML='<button class="ph" aria-label="Open photo '+(k+1)+'"><img loading="lazy" decoding="async" src="'+p.src+'" alt="'+esc(p.alt)+'"></button><figcaption class="cap">'+esc(p.cap)+'</figcaption>';
     f.querySelector('.ph').onclick=()=>openLB(items,k);g.appendChild(f)});
