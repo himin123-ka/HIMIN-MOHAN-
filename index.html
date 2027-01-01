@@ -432,7 +432,17 @@ function render(from){
   const ids=pool();if(from===0)grid.innerHTML='';
   ids.slice(from,shownN).forEach((id,k)=>{const p=photos[id],b=document.createElement('figure');
     b.className='item';b.dataset.id=id;b.style.setProperty('--r','100/'+hts[id%hts.length]);b.style.animationDelay=(k*.07)+'s';
-    b.innerHTML='<button class="ph" aria-label="Open '+esc(p.alt)+'"><i data-bg="url('+p.src+'),var(--ph)"></i></button><figcaption class="cap">'+esc(p.cap)+'</figcaption>';grid.appendChild(b)});
+    b.innerHTML='<button class="ph" aria-label="Open '+esc(p.alt)+'"><i data-bg="url('+p.src+'),var(--ph)"></i></button><figcaption class="cap">'+esc(p.cap)+'</figcaption>';
+                                          const fav=document.createElement('button');
+fav.className='fav';
+fav.innerHTML='♡';
+fav.setAttribute('aria-label','Add to favourites');
+fav.onclick=e=>{
+  e.stopPropagation();
+  fav.classList.toggle('active');
+  fav.innerHTML=fav.classList.contains('active')?'♥':'♡';
+};
+b.appendChild(fav);grid.appendChild(b)});
   grid.querySelectorAll('i[data-bg]').forEach(i=>lio.observe(i));
   more.parentElement.hidden=shownN>=ids.length;
 }
